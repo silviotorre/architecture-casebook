@@ -32,3 +32,14 @@ python ac-002-reference/verify.py -v
 ```
 
 Expect seven agent tests and fourteen archive tests. Both models rely on local serialisation. See the [five patterns](patterns/README.md) for what carries over to a distributed design and what remains to be tested.
+
+### Reproduce the figures
+
+From a clean checkout, run the following commands to compare both regenerated SVGs with the committed versions. The generator overwrites the two local figures.
+
+```sh
+python ac-002-reference/figures.py
+git diff --exit-code HEAD -- ac-002-reference/authority.svg ac-002-reference/recovery.svg
+```
+
+[Casebook reproducibility](.github/workflows/reproducibility.yml) runs both suites and checks the figures in one job on pull requests into `main` and pushes to `main` that touch either model directory or the workflow. Documentation-only changes outside those paths skip the job. A manual run is also available.
