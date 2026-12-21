@@ -24,6 +24,8 @@ Each check adds latency and dependence on the authority. During an outage the mo
 
 Expiry blocks dispatch. Revocation after dispatch prevents handoff. A prior release becomes invisible under the revoked grant. Distributed propagation remains unmeasured.
 
+[AC-004](../AC-004.md#experiment) · [Target tests](../ac-004/experiment.py). `test_interleavings` compares cached and current authority. `test_incident_reinstatement` and `test_policy_restore` depend on the issuer advancing version numbers.
+
 ## References
 
 [NIST Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) · [RFC 7009, revocation context](https://www.rfc-editor.org/rfc/rfc7009.html)

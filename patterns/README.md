@@ -8,9 +8,9 @@ Start with the failure you need to prevent. Each entry states the invariant, a c
 | --- | --- | --- | --- |
 | Can a late result undo a correction? | [Monotonic versioning and high-water mark](monotonic-versioning.md) | AC-002 | Local model |
 | What survives an interrupted commit? | [Transactional inbox](transactional-inbox.md) | AC-002 | Local model |
-| Can we retry after losing a reply? | [Idempotent consumer](idempotent-consumer.md) | AC-001 · AC-002 | Local model |
-| Who may modify the published state? | [Single-writer authority](single-writer-authority.md) | AC-002 | Design only |
-| What happens when authority changes mid-run? | [Authority revalidation](authority-revalidation.md) | AC-001 | Local model |
+| Can we retry after losing a reply? | [Idempotent consumer](idempotent-consumer.md) | AC-001 · AC-002 · AC-004 | Local models |
+| Who may modify the published state? | [Single-writer authority](single-writer-authority.md) | AC-002 · AC-004 | Design in AC-002, local transaction in AC-004 |
+| What happens when authority changes mid-run? | [Authority revalidation](authority-revalidation.md) | AC-001 · AC-004 | Local models |
 | Can a stalled log backend delay progress signals? | [Bulkhead](../AC-003.md#decision-records) | AC-003 | Single runtime trial |
 
 ## Compositions
@@ -19,9 +19,11 @@ Start with the failure you need to prevent. Each entry states the invariant, a c
 
 **AC-002 · Monotonic catalogue publication under at-least-once delivery.** The revision comparison prevents regression. The inbox remembers identity across retries. A single write authority is the proposed enforcement boundary. Removing the older identity preserves ordering while breaking historical conflict detection. See the [experiment](../AC-002.md#experiment).
 
+**[AC-004 · Revocation during promotion](../AC-004.md#experiment).** A current role check and a single writer protect the desired release. The accepted receipt prevents a second write under the same grant. Direct deployment credentials would bypass the gate.
+
 ## Reproduce
 
-From the Casebook directory with Python 3.12 run `python ac-001/verify.py -v` and `python ac-002-reference/verify.py -v`. The two suites use synthetic inputs. Neither requires a cloud account.
+From the Casebook directory with Python 3.12 run `python ac-001/verify.py -v` and `python ac-002-reference/verify.py -v`. For AC-004 run `python ac-004/verify.py -v` and `python ac-004/experiment.py -v`. All four suites use synthetic inputs and run without a cloud account.
 
 ## Open research
 
