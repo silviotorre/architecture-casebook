@@ -22,6 +22,14 @@ A correction is published before an older batch finishes. Which revision should 
 
 [Decision records](AC-002.md#decision-records) · [Experiment](AC-002.md#experiment) · [Python model](ac-002-reference/verify.py)
 
+## [AC-003 · Cloud-native observability](AC-003.md)
+
+**Can operators still see progress while logging stalls?**
+
+Loki stops responding for twelve seconds. Follow the telemetry through Alloy and check what Grafana can still show during the outage and after recovery.
+
+[Results](ac-003/runtime/RESULTS.md) · [Run the lab](ac-003/runtime/README.md) · [Audit the evidence](ac-003/verify.py)
+
 ## Reproduce the checks
 
 From the repository root, run both commands with Python 3.12. The models use synthetic data and the standard library. The second suite creates disposable SQLite databases.
@@ -31,7 +39,9 @@ python ac-001/verify.py -v
 python ac-002-reference/verify.py -v
 ```
 
-Expect seven agent tests and fourteen archive tests. Both models rely on local serialisation. See the [five patterns](patterns/README.md) for what carries over to a distributed design and what remains to be tested.
+Expect seven agent tests and fourteen archive tests. Both models rely on local serialisation. See the [patterns](patterns/README.md) for what carries over to a distributed design and what remains to be tested.
+
+Run `python ac-003/verify.py -v` separately to audit the recorded runtime observations offline. The CI job below covers AC-001 and AC-002 only.
 
 ### Reproduce the figures
 

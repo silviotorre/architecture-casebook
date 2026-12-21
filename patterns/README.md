@@ -11,6 +11,7 @@ Start with the failure you need to prevent. Each entry states the invariant, a c
 | Can we retry after losing a reply? | [Idempotent consumer](idempotent-consumer.md) | AC-001 · AC-002 | Local model |
 | Who may modify the published state? | [Single-writer authority](single-writer-authority.md) | AC-002 | Design only |
 | What happens when authority changes mid-run? | [Authority revalidation](authority-revalidation.md) | AC-001 | Local model |
+| Can a stalled log backend delay progress signals? | [Bulkhead](../AC-003.md#decision-records) | AC-003 | Single runtime trial |
 
 ## Compositions
 
@@ -23,6 +24,8 @@ Start with the failure you need to prevent. Each entry states the invariant, a c
 From the Casebook directory with Python 3.12 run `python ac-001/verify.py -v` and `python ac-002-reference/verify.py -v`. The two suites use synthetic inputs. Neither requires a cloud account.
 
 ## Open research
+
+- [AC-003](../AC-003.md#experiment) observed timely progress with separate exporters. At what load does shared process contention justify dedicated collectors?
 
 - Measure the interval between a revocation and the last permitted handoff when policy replicas lag. Compare fresh reads with bounded leases.
 - Vary the archive replay horizon and retention window. Measure conflict detection, retained bytes and write latency. Separate safety of the pointer from integrity of history.

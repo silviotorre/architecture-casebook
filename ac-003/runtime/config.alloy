@@ -1,0 +1,31 @@
+otelcol.receiver.otlp "tiles" {
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+  output {
+    metrics = [otelcol.exporter.otlphttp.metrics.input]
+    logs = [otelcol.exporter.otlphttp.logs.input]
+    traces = [otelcol.exporter.otlphttp.traces.input]
+  }
+}
+otelcol.exporter.otlphttp "metrics" {
+  client {
+    endpoint = "http://prometheus:9090/api/v1/otlp"
+  }
+}
+otelcol.exporter.otlphttp "logs" {
+  client {
+    endpoint = "http://loki:3100/otlp"
+    timeout = "2s"
+  }
+  retry_on_failure {
+    initial_interval = "1s"
+    max_interval = "3s"
+    max_elapsed_time = "60s"
+  }
+}
+otelcol.exporter.otlphttp "traces" {
+  client {
+    endpoint = "http://tempo:5318"
+  }
+}
