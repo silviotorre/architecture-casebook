@@ -35,9 +35,12 @@ Expect seven agent tests and fourteen archive tests. Both models rely on local s
 
 ### Reproduce the figures
 
-From a clean checkout, run the following commands to compare both regenerated SVGs with the committed versions. The generator overwrites the two local figures.
+Use a disposable checkout with no local edits. These commands remove both tracked SVGs before regeneration so a missing output fails the comparison even if the generator exits successfully.
 
 ```sh
+set -e
+git ls-files --error-unmatch ac-002-reference/authority.svg ac-002-reference/recovery.svg
+rm -- ac-002-reference/authority.svg ac-002-reference/recovery.svg
 python ac-002-reference/figures.py
 git diff --exit-code HEAD -- ac-002-reference/authority.svg ac-002-reference/recovery.svg
 ```

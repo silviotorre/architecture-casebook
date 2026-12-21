@@ -41,5 +41,6 @@ jobs:
       - name: Reproduce the archive figures
         run: |
           git ls-files --error-unmatch ac-002-reference/authority.svg ac-002-reference/recovery.svg
+          rm -- ac-002-reference/authority.svg ac-002-reference/recovery.svg
           python ac-002-reference/figures.py
           git diff --exit-code HEAD -- ac-002-reference/authority.svg ac-002-reference/recovery.svg
