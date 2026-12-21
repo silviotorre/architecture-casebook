@@ -2,6 +2,8 @@
 
 [01 Profile](https://github.com/silviotorre)  ·  [02 Publications](https://github.com/silviotorre/miniguide)  ·  **03 Architecture**
 
+[Pattern catalogue](patterns/README.md) · [Run the experiments](#reproduce-the-checks)
+
 ## [AC-001 · Agent Harness Engineering](AC-001.md)
 
 **Designing bounded autonomy for recurring AI agents**
@@ -12,12 +14,21 @@ The study follows that sequence through the gateway, the grant ledger and the re
 
 [Decision records](AC-001.md#decision-records) · [Verification plan](AC-001.md#verification-plan) · [Python model](ac-001/verify.py)
 
-### Reproduce the checks
+## [AC-002 · Enterprise Integration](AC-002.md)
 
-Run from the repository root with Python 3.12. The model uses the standard library and synthetic data.
+**Resilience and governance across heterogeneous cloud runtimes**
+
+A correction is published before an older batch finishes. Which revision should researchers see? The experiment separates two decisions. A maximum protects the current catalogue. Retained identities allow the archive to recognise conflicting submissions long after publication.
+
+[Decision records](AC-002.md#decision-records) · [Experiment](AC-002.md#experiment) · [Python model](ac-002-reference/verify.py)
+
+## Reproduce the checks
+
+From the repository root, run both commands with Python 3.12. The models use synthetic data and the standard library. The second suite creates disposable SQLite databases.
 
 ```sh
-python -m unittest discover -s ac-001 -p verify.py -v
+python ac-001/verify.py -v
+python ac-002-reference/verify.py -v
 ```
 
-Seven tests exercise the in-memory model. Crash recovery and distributed enforcement require separate runtime verification.
+Expect seven agent tests and fourteen archive tests. Both models rely on local serialisation. See the [five patterns](patterns/README.md) for what carries over to a distributed design and what remains to be tested.
