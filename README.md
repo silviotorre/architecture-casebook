@@ -30,6 +30,14 @@ Loki stops responding for twelve seconds. Follow the telemetry through Alloy and
 
 [Results](ac-003/runtime/RESULTS.md) · [Run the lab](ac-003/runtime/README.md) · [Audit the evidence](ac-003/verify.py)
 
+## [AC-004 · Delivery Governance and Separation of Duties](AC-004.md)
+
+**Can a queued release outlive its approval?**
+
+A reviewer loses production authority while a release waits in the queue. Compare a cached pipeline decision with a target that checks the grant again before committing the change. Follow the same controls through emergency deployment and rollback.
+
+[Decision records](AC-004.md#decision-records) · [Experiment](AC-004.md#experiment) · [Production gate](ac-004/delivery.py)
+
 ## Reproduce the checks
 
 From the repository root, run both commands with Python 3.12. The models use synthetic data and the standard library. The second suite creates disposable SQLite databases.
@@ -41,7 +49,16 @@ python ac-002-reference/verify.py -v
 
 Expect seven agent tests and fourteen archive tests. Both models rely on local serialisation. See the [patterns](patterns/README.md) for what carries over to a distributed design and what remains to be tested.
 
-Run `python ac-003/verify.py -v` separately to audit the recorded runtime observations offline. The CI job below covers AC-001 and AC-002 only.
+Run `python ac-003/verify.py -v` separately to audit the recorded runtime observations offline.
+
+For AC-004, run the two commands below from the same directory. Expect 10 policy tests and 21 transactional tests. Only the Python standard library is needed.
+
+```sh
+python ac-004/verify.py -v
+python ac-004/experiment.py -v
+```
+
+The CI job below covers AC-001 and AC-002 only.
 
 ### Reproduce the figures
 

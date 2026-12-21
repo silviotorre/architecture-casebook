@@ -24,6 +24,8 @@ An outage delays publication. A second database credential can bypass the rule. 
 
 Design only. SQLite tests serialisation. Deployment verification must deny direct writes from each adapter, allow the service and exercise failover with a stale writer.
 
+[AC-004](../AC-004.md#experiment) · [Target tests](../ac-004/experiment.py). `test_pending_revocation` exercises local writer exclusion. `test_receipt_failure` checks atomic rollback. External credentials remain outside the experiment.
+
 ## References
 
 [Access policy and enforcement](https://csrc.nist.gov/pubs/sp/800/207/final) · [SQLite writer isolation](https://www.sqlite.org/lang_transaction.html)
