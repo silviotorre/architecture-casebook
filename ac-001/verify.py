@@ -124,3 +124,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(sum(job.result() for job in jobs), 1)
         self.assertFalse(self.m.dispatch(7, 3))
         self.assertEqual((self.m.calls, self.m.remaining), (1, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()

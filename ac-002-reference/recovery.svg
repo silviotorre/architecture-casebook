@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img">
+<title>02    A timeout after commit</title><desc>Revision 42 survives a lost reply, late 41 and repeated 42.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z"/></marker></defs>
+<rect width="760" height="340" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#111">
+<text x="24" y="34" font-size="18" font-weight="bold">02    A timeout after commit</text>
+<path d="M24 50H736" stroke="#111" stroke-width="2"/>
+<text x="45" y="81" font-size="17">Caller</text>
+<path d="M45 90V286" stroke="#aaa"/>
+<text x="518" y="81" font-size="17">Writer</text>
+<path d="M518 90V286" stroke="#aaa"/>
+<path d="M45 117H517" stroke="black" stroke-width="2" fill="none"  marker-end="url(#arrow)"/>
+<text x="122" y="110" font-size="17">Live snapshot 42</text>
+<text x="540" y="123" font-size="17">Advance to 42</text>
+<path d="M45 213H517" stroke="black" stroke-width="2" fill="none"  marker-end="url(#arrow)"/>
+<text x="122" y="206" font-size="17">Backfill 41</text>
+<text x="540" y="219" font-size="17">Stale · keep 42</text>
+<path d="M45 263H517" stroke="black" stroke-width="2" fill="none"  marker-end="url(#arrow)"/>
+<text x="122" y="256" font-size="17">Retry 42</text>
+<text x="540" y="269" font-size="17">Duplicate · keep 42</text>
+<path d="M518 165H104" stroke="black" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="122" y="157" font-size="17">Reply lost</text>
+<text x="24" y="318" font-size="16">Solid lines show submissions. The dashed reply never reaches the caller.</text>
+</g></svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img">
+<title>01    Who may change the catalogue?</title><desc>Two adapters submit snapshots to one writer.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z"/></marker></defs>
+<rect width="760" height="340" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#111">
+<text x="24" y="34" font-size="18" font-weight="bold">01    Who may change the catalogue?</text>
+<path d="M24 50H736" stroke="#111" stroke-width="2"/>
+<rect x="24" y="76" width="195" height="72" stroke="#222" fill="#f3f3f3"/>
+<text x="36" y="104" font-size="18">Managed function</text>
+<text x="36" y="130" font-size="15">Live queue delivery</text>
+<rect x="24" y="200" width="195" height="72" stroke="#222" fill="#f3f3f3"/>
+<text x="36" y="228" font-size="18">Kubernetes Job</text>
+<text x="36" y="254" font-size="15">Archive replay</text>
+<rect x="291" y="138" width="179" height="72" stroke="#222" fill="#f3f3f3"/>
+<text x="303" y="166" font-size="18">Publication API</text>
+<text x="303" y="192" font-size="15">Verify source grant</text>
+<rect x="534" y="138" width="202" height="72" stroke="#222" fill="#f3f3f3"/>
+<text x="546" y="166" font-size="18">Single transaction</text>
+<text x="546" y="192" font-size="15">Inbox + current revision</text>
+<path d="M219 112H253V159H290" stroke="black" stroke-width="2" fill="none"  marker-end="url(#arrow)"/>
+<path d="M219 236H253V189H290" stroke="black" stroke-width="2" fill="none"  marker-end="url(#arrow)"/>
+<path d="M470 174H533" stroke="black" stroke-width="2" fill="none"  marker-end="url(#arrow)"/>
+<text x="534" y="118" font-size="15">Writer identity only</text>
+<text x="24" y="312" font-size="16">Arrows show write requests. Neither adapter has database credentials.</text>
+</g></svg>
