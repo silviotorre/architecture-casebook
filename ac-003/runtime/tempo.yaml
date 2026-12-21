@@ -1,0 +1,25 @@
+server:
+  http_listen_port: 3200
+  grpc_listen_port: 9096
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        http:
+          endpoint: 0.0.0.0:5318
+ingester:
+  lifecycler:
+    address: 127.0.0.1
+    ring:
+      kvstore:
+        store: inmemory
+      replication_factor: 1
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /tmp/wal
+    local:
+      path: /tmp/blocks
+usage_report:
+  reporting_enabled: false
