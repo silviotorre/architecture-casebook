@@ -12,6 +12,7 @@ Start with the failure you need to prevent. Each entry states the invariant, a c
 | Who may modify the published state? | [Single-writer authority](single-writer-authority.md) | AC-002 · AC-004 | Design in AC-002, local transaction in AC-004 |
 | What happens when authority changes mid-run? | [Authority revalidation](authority-revalidation.md) | AC-001 · AC-004 | Local models |
 | Can a stalled log backend delay progress signals? | [Bulkhead](../AC-003.md#decision-records) | AC-003 | Single runtime trial |
+| Can a previously absent site change a plan? | [Research replay and spatial impact discovery](research-replay.md) | AC-005 | Synthetic control and recovery trial |
 
 ## Compositions
 
@@ -21,11 +22,15 @@ Start with the failure you need to prevent. Each entry states the invariant, a c
 
 **[AC-004 · Revocation during promotion](../AC-004.md#experiment).** A current role check and a single writer protect the desired release. The accepted receipt prevents a second write under the same grant. Direct deployment credentials would bypass the gate.
 
+**[AC-005 · Partitioned scoring](../AC-005.md#what-had-to-match).** Serial scoring checks every tuple before the global solve. A durable receipt distinguishes an interrupted insert from a lost reply. The writer tests use a single local database.
+
 ## Reproduce
 
 From the Casebook directory with Python 3.12 run `python ac-001/verify.py -v` and `python ac-002-reference/verify.py -v`. For AC-004 run `python ac-004/verify.py -v` and `python ac-004/experiment.py -v`. All four suites use synthetic inputs and run without a cloud account.
 
 ## Open research
+
+- [AC-005](../AC-005.md#pattern-review). How much tile processing can be reused without missing new alternatives when coverage changes?
 
 - [AC-003](../AC-003.md#experiment) observed timely progress with separate exporters. At what load does shared process contention justify dedicated collectors?
 

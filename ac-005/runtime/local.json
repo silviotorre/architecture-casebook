@@ -1,0 +1,30 @@
+{
+  "eligible_by_partition": [
+    57,
+    63,
+    65,
+    59
+  ],
+  "faults": [
+    [
+      "before",
+      71,
+      "insert"
+    ],
+    [
+      "after",
+      72,
+      "lookup"
+    ]
+  ],
+  "manifest": "094fd6bdc9b20706a9f3c984d896f91768cf70607c07bfda5eb5a4801c98c2e0",
+  "mode": "local",
+  "policies_matched": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "receipts": 4
+}
