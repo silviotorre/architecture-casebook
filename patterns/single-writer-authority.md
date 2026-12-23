@@ -26,6 +26,8 @@ Design only. SQLite tests serialisation. Deployment verification must deny direc
 
 [AC-004](../AC-004.md#experiment) · [Target tests](../ac-004/experiment.py). `test_pending_revocation` exercises local writer exclusion. `test_receipt_failure` checks atomic rollback. External credentials remain outside the experiment.
 
+[AC-005](../ac-005/runtime/README.md). The proposed review service serializes approvals. The local trial only exercises receipt admission with serialized writers. Concurrent approval enforcement remains unverified.
+
 ## References
 
 [Access policy and enforcement](https://csrc.nist.gov/pubs/sp/800/207/final) · [SQLite writer isolation](https://www.sqlite.org/lang_transaction.html)

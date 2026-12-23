@@ -1,0 +1,140 @@
+{
+  "budget": 10000000,
+  "decisions": {
+    "P1": {
+      "clips": [],
+      "cost": 10000000,
+      "eligible": 244,
+      "ids": [
+        "U011:trees",
+        "U024:trees",
+        "U027:shade",
+        "U028:depave",
+        "U033:depave",
+        "U057:trees",
+        "U061:depave",
+        "U076:depave",
+        "U083:depave"
+      ],
+      "maxima": [
+        47718,
+        56490
+      ],
+      "objective": 104040,
+      "scores": [
+        47559,
+        56481
+      ]
+    },
+    "P2": {
+      "clips": [],
+      "cost": 10000000,
+      "eligible": 244,
+      "ids": [
+        "U002:shade",
+        "U011:trees",
+        "U024:trees",
+        "U033:depave",
+        "U057:trees",
+        "U058:depave",
+        "U072:depave",
+        "U076:depave",
+        "U090:depave"
+      ],
+      "maxima": [
+        34010,
+        41186
+      ],
+      "objective": 75021,
+      "scores": [
+        33885,
+        41136
+      ]
+    },
+    "P3": {
+      "clips": [],
+      "cost": 10000000,
+      "eligible": 244,
+      "ids": [
+        "U011:trees",
+        "U026:trees",
+        "U027:shade",
+        "U033:depave",
+        "U057:trees",
+        "U061:depave",
+        "U076:depave",
+        "U083:depave",
+        "U090:depave"
+      ],
+      "maxima": [
+        42953,
+        56490
+      ],
+      "objective": 92760,
+      "scores": [
+        39950,
+        52810
+      ]
+    },
+    "P4": {
+      "clips": [],
+      "cost": 10000000,
+      "eligible": 244,
+      "ids": [
+        "U011:trees",
+        "U024:trees",
+        "U027:shade",
+        "U028:depave",
+        "U033:depave",
+        "U057:trees",
+        "U061:depave",
+        "U076:depave",
+        "U083:depave"
+      ],
+      "maxima": [
+        47718,
+        56490
+      ],
+      "objective": 159,
+      "scores": [
+        47559,
+        56481
+      ]
+    },
+    "P5": {
+      "clips": [],
+      "cost": 10000000,
+      "eligible": 244,
+      "ids": [
+        "U011:trees",
+        "U024:trees",
+        "U027:shade",
+        "U033:depave",
+        "U057:trees",
+        "U061:depave",
+        "U076:depave",
+        "U083:depave",
+        "U090:depave"
+      ],
+      "maxima": [
+        39821,
+        50318
+      ],
+      "objective": 88943,
+      "scores": [
+        39821,
+        49122
+      ]
+    }
+  },
+  "scenarios": [
+    "S1",
+    "S2"
+  ],
+  "seed": 5005,
+  "sources": {
+    "experiment.py": "5c4a4747993e47b94046aaf195fe1b46d743aa91f6f4aa94a26162ee801ed57f",
+    "model.py": "c3008c5004eaa5ceb65fb2a4b57c872d6de42ff352c93286704abb487b85486e",
+    "units.csv": "20828c97df795a12fcf50a38e0ebc6eb98c8db21e363a3053ae9306ca2bf7c68"
+  }
+}

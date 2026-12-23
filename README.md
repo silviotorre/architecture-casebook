@@ -38,6 +38,14 @@ A reviewer loses production authority while a release waits in the queue. Compar
 
 [Decision records](AC-004.md#decision-records) · [Experiment](AC-004.md#experiment) · [Production gate](ac-004/delivery.py)
 
+## [AC-005 · Research Decision Support System](AC-005.md)
+
+**Can a local correction change investments across town?**
+
+In a synthetic scenario with a hypothetical €10 million heat adaptation budget, correcting one exposure value replaces a tree project with two investments elsewhere. Trace the choice from the scientific inputs to the shared budget, then test recovery after a writer crash.
+
+[Decision records](AC-005.md#decision-records) · [Synthetic control](ac-005/control/README.md) · [Recovery trial](ac-005/runtime/README.md)
+
 ## Reproduce the checks
 
 From the repository root, run both commands with Python 3.12. The models use synthetic data and the standard library. The second suite creates disposable SQLite databases.
@@ -56,6 +64,13 @@ For AC-004, run the two commands below from the same directory. Expect 10 policy
 ```sh
 python ac-004/verify.py -v
 python ac-004/experiment.py -v
+```
+
+For AC-005, run the 18 control and 10 runtime tests locally with Python 3.12. The second suite starts local processes and deliberately interrupts two SQLite writers in a temporary directory.
+
+```sh
+python ac-005/control/verify.py -v
+python ac-005/runtime/verify.py -v
 ```
 
 The CI job below covers AC-001 and AC-002 only.

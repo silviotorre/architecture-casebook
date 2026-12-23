@@ -1,0 +1,8 @@
+(1, 1, 1) U011:trees U024:trees U027:shade U028:depave U033:depave U057:trees U061:depave U076:depave U083:depave
+(1, 1, 2) U002:shade U011:trees U024:trees U033:depave U057:trees U058:depave U072:depave U076:depave U090:depave
+(1, 2, 1) U011:trees U024:trees U026:trees U027:shade U033:depave U057:trees U062:shade U067:trees U080:shade
+(1, 2, 2) U002:shade U011:trees U024:trees U033:depave U057:trees U062:shade U067:trees U090:shade
+(2, 1, 1) U024:trees U027:shade U028:depave U033:depave U057:trees U058:depave U061:depave U062:shade U076:depave U083:depave
+(2, 1, 2) U002:shade U024:trees U033:depave U057:trees U058:depave U067:trees U072:depave U076:depave U083:depave U090:depave
+(2, 2, 1) U024:trees U026:trees U027:shade U033:depave U038:shade U057:trees U062:shade U067:trees U080:shade
+(2, 2, 2) U002:shade U024:trees U033:depave U038:shade U057:trees U062:shade U067:trees U090:shade

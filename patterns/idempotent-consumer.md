@@ -26,6 +26,8 @@ The brief returns its original identifier while still authorised. The archive re
 
 [AC-004](../AC-004.md#experiment) · [Target tests](../ac-004/experiment.py). `test_replay` records both attempts and accepts one write per grant. `test_receipt_failure` verifies that the state change rolls back when the receipt cannot be recorded.
 
+[AC-005](../ac-005/runtime/README.md). An equal retry returns a lookup. Conflicting bytes for a committed partition block reduction and preserve the original receipt.
+
 ## References
 
 [Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)

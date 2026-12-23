@@ -24,6 +24,8 @@ Writer contention and growing history buy rollback and replay checks. Losing a h
 
 First commit binds the manifest. Resolving a dispute requires the source authority. After deletion of the older identity, a changed manifest is recorded as stale. The pointer still holds. The inbox records distinct identities, not every attempt.
 
+[AC-005](../ac-005/runtime/README.md). Two forced exits on either side of the SQLite commit demonstrate when a retry inserts a receipt and when it returns an existing one.
+
 ## References
 
 [Transactional message tracking](https://microservices.io/patterns/communication-style/idempotent-consumer.html) · [SQLite transactions](https://www.sqlite.org/lang_transaction.html)
